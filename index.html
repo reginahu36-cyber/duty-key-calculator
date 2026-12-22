@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>值班鑰匙交換計算機</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#293b38;font:16px system-ui,sans-serif}header,main{max-width:1000px;margin:auto;padding:16px}header h1{font-size:23px;margin:0 0 12px}nav{display:flex;gap:6px;flex-wrap:wrap}button,input,select{font:inherit;border:1px solid #cbd5cf;border-radius:8px;padding:9px;background:white;color:inherit}button{cursor:pointer}button.primary,button.active{background:#37665b;color:white}section{background:white;border:1px solid #e0e5df;border-radius:14px;padding:16px;margin:12px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px}small{color:#65736c}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.row input[type=text]{width:130px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sun,.moon{padding:14px;border-radius:10px;background:#fff0d3}.moon{background:#e6ebfa}.bad{color:#b32626}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:6px;border-bottom:1px solid #e5e9e5;text-align:left}td select{padding:6px;max-width:100px}label{display:inline-flex;align-items:center;gap:4px}input[type=number]{width:80px}img{max-width:100%}textarea{width:100%;min-height:100px} .muted{color:#65736c} .shift-table td,.shift-table th{padding:4px 2px;text-align:center;font-size:13px}.shift-table th:first-child,.shift-table td:first-child{position:sticky;left:0;background:white;z-index:1}.shift-cell{width:100%;min-width:36px;padding:8px 3px;font-size:14px;border:0;border-radius:6px}.shift-cell.early{background:#e4efe3}.shift-cell.late{background:#e4eafa}.shift-cell.off{background:#efefef}.shift-cell.other{background:#f8edda}.shift-cell sup{color:#a54c17}dialog{width:min(92vw,400px);border:1px solid #cbd5cf;border-radius:14px;padding:18px;color:inherit;background:white}dialog::backdrop{background:#0006}dialog select{width:100%}dialog details{margin:16px 0}dialog details label{display:flex;margin:10px 0}dialog summary{cursor:pointer}nav{display:grid;grid-template-columns:repeat(5,1fr);position:sticky;top:0;z-index:5;background:#f5f4ef;padding:6px 0}nav button{padding:9px 2px;font-size:14px;min-height:44px}button,input,select{min-height:42px}.shift-cell{min-width:44px;min-height:42px}.shift-table th{position:sticky;top:0;background:white;z-index:2}.shift-table th:first-child{z-index:3}.next-step{padding:12px 16px}.next-step-main{display:flex;gap:12px;align-items:center;justify-content:space-between}.next-step h2{font-size:15px;margin:0 0 3px;color:#65736c}.next-step p{margin:0}.next-step button{flex:0 0 auto;min-height:44px}.next-step details{margin-top:8px}.next-step summary{cursor:pointer;color:#37665b;font-size:14px}.steps{display:grid;gap:6px;margin-top:8px}.step{display:flex;gap:8px;align-items:flex-start;border:1px solid #e0e5df;border-radius:8px;padding:8px}.done{color:#37665b}.todo{color:#9a5b13}.cta{width:100%;margin-top:8px}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#293b38;color:white;padding:11px 16px;border-radius:999px;z-index:20;box-shadow:0 4px 18px #0003}.log-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #e5e9e5}.log-text{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.5}.log-delete{flex:0 0 auto;min-height:44px;padding:9px 14px;color:#b32626;border-color:#e3b3b3;background:#fff}.undo-toast{display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);border-radius:14px}.undo-toast button{min-height:44px;flex:0 0 auto}@media(max-width:560px){header,main{padding:12px}section{padding:14px}.grid{grid-template-columns:1fr 1fr}h1{font-size:21px}} .flow-stop{scroll-margin-top:70px;border-color:#e3b3b3}.relay-card{border:1px solid #cbd5cf;border-radius:12px;padding:14px;margin:12px 0;background:#fff;color:#293b38;overflow-wrap:anywhere}.relay-card h3{margin:0}.relay-card>.row{margin:0 0 10px;justify-content:space-between}.relay-badge{font-size:13px;padding:4px 8px;border-radius:6px;color:#8a5511;background:#fff0d3}.relay-badge.adopted{color:#37665b;background:#e4efe3}.relay-key{font-weight:600;background:#f5f4ef;padding:10px;border-radius:8px;margin:6px 0 10px}.relay-line{display:grid;grid-template-columns:minmax(76px,auto) 1fr;gap:12px;border-bottom:1px solid #e0e5df;padding:10px 0;align-items:start}.relay-date{font-size:13px;font-weight:600;color:#37665b}.relay-note{margin:10px 0}.relay-details{margin:8px 0;color:#65736c;font-size:14px}.relay-details summary{cursor:pointer}.relay-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.relay-actions button{min-height:44px}.relay-rejected{background:#f5f4ef}.relay-actions button:disabled{opacity:.45;cursor:default}@media(max-width:360px){.relay-line{grid-template-columns:1fr;gap:4px}.relay-actions{grid-template-columns:1fr}}</style><header><h1>值班鑰匙交換計算機</h1><nav id="nav"></nav></header><main id="main"></main><dialog id="shiftDialog"></dialog><dialog id="personDialog" style="width:min(90vw,420px);border:0;border-radius:16px;padding:20px"></dialog><script>
-const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};let S={people:[],rules:[{c:'O',n:'早班',o:true,x:false,w:true},{c:'X',n:'晚班',o:false,x:true,w:true},{c:'休',n:'休假',o:false,x:false,w:false}],fixed:1,shared:3,months:{},held:[],keys:[],log:[],month:today().slice(0,7),start:today(),plan:null};try{let v=localStorage.getItem('keyshift-v1');if(v)S=JSON.parse(v)}catch(e){}function ensureMonth(){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(S.month||''))S.month=today().slice(0,7);if(!/^\d{4}-\d{2}-\d{2}$/.test(S.start||''))S.start=S.month+'-01'}function normalizeState(){let d={people:[],rules:[{c:'O',n:'早班',o:true,x:false,w:true},{c:'X',n:'晚班',o:false,x:true,w:true},{c:'休',n:'休假',o:false,x:false,w:false}],fixed:0,shared:0,months:{},held:[],keys:[],log:[],month:today().slice(0,7),start:today(),plan:null};if(!S||typeof S!=='object'||Array.isArray(S))S=d;for(let k of ['people','rules','held','keys','log'])if(!Array.isArray(S[k]))S[k]=d[k];if(!S.months||typeof S.months!=='object'||Array.isArray(S.months))S.months={};if(!S.rules.length)S.rules=d.rules;S.people=S.people.filter(p=>p&&typeof p==='object'&&p.id&&p.n);S.rules=S.rules.filter(r=>r&&r.c);S.keys=S.keys.filter(k=>k&&k.owner&&k.holder);S.log=S.log.filter(z=>z&&typeof z==='object'&&!Array.isArray(z));S.held=S.held.filter(id=>S.people.some(p=>p.id===id));if(!S.held.length&&S.keys.length)S.held=S.keys.map(k=>k.holder);if(S.plan&&S.plan.flowVersion!==2)S.plan=null;if(S.approvedFlow&&S.approvedFlow.version!==2)delete S.approvedFlow}
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>值班鑰匙交換計算機</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#293b38;font:16px system-ui,sans-serif}header,main{max-width:1000px;margin:auto;padding:16px}header h1{font-size:23px;margin:0 0 12px}nav{display:flex;gap:6px;flex-wrap:wrap}button,input,select{font:inherit;border:1px solid #cbd5cf;border-radius:8px;padding:9px;background:white;color:inherit}button{cursor:pointer}button.primary,button.active{background:#37665b;color:white}section{background:white;border:1px solid #e0e5df;border-radius:14px;padding:16px;margin:12px 0}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px}small{color:#65736c}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.row input[type=text]{width:130px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sun,.moon{padding:14px;border-radius:10px;background:#fff0d3}.moon{background:#e6ebfa}.bad{color:#b32626}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:6px;border-bottom:1px solid #e5e9e5;text-align:left}td select{padding:6px;max-width:100px}label{display:inline-flex;align-items:center;gap:4px}input[type=number]{width:80px}img{max-width:100%}textarea{width:100%;min-height:100px} .muted{color:#65736c} .shift-table td,.shift-table th{padding:4px 2px;text-align:center;font-size:13px}.shift-table th:first-child,.shift-table td:first-child{position:sticky;left:0;background:white;z-index:1}.shift-cell{width:100%;min-width:36px;padding:8px 3px;font-size:14px;border:0;border-radius:6px}.shift-cell.early{background:#e4efe3}.shift-cell.late{background:#e4eafa}.shift-cell.off{background:#efefef}.shift-cell.other{background:#f8edda}.shift-cell sup{color:#a54c17}dialog{width:min(92vw,400px);border:1px solid #cbd5cf;border-radius:14px;padding:18px;color:inherit;background:white}dialog::backdrop{background:#0006}dialog select{width:100%}dialog details{margin:16px 0}dialog details label{display:flex;margin:10px 0}dialog summary{cursor:pointer}nav{display:grid;grid-template-columns:repeat(5,1fr);position:sticky;top:0;z-index:5;background:#f5f4ef;padding:6px 0}nav button{padding:9px 2px;font-size:14px;min-height:44px}button,input,select{min-height:42px}.shift-cell{min-width:44px;min-height:42px}.shift-table th{position:sticky;top:0;background:white;z-index:2}.shift-table th:first-child{z-index:3}.next-step{padding:12px 16px}.next-step-main{display:flex;gap:12px;align-items:center;justify-content:space-between}.next-step h2{font-size:15px;margin:0 0 3px;color:#65736c}.next-step p{margin:0}.next-step button{flex:0 0 auto;min-height:44px}.next-step details{margin-top:8px}.next-step summary{cursor:pointer;color:#37665b;font-size:14px}.steps{display:grid;gap:6px;margin-top:8px}.step{display:flex;gap:8px;align-items:flex-start;border:1px solid #e0e5df;border-radius:8px;padding:8px}.done{color:#37665b}.todo{color:#9a5b13}.cta{width:100%;margin-top:8px}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#293b38;color:white;padding:11px 16px;border-radius:999px;z-index:20;box-shadow:0 4px 18px #0003}.log-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #e5e9e5}.log-text{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.5}.log-delete{flex:0 0 auto;min-height:44px;padding:9px 14px;color:#b32626;border-color:#e3b3b3;background:#fff}.undo-toast{display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);border-radius:14px}.undo-toast button{min-height:44px;flex:0 0 auto}@media(max-width:560px){header,main{padding:12px}section{padding:14px}.grid{grid-template-columns:1fr 1fr}h1{font-size:21px}} .flow-stop{scroll-margin-top:70px;border-color:#e3b3b3}.relay-card{border:1px solid #cbd5cf;border-radius:12px;padding:14px;margin:12px 0;background:#fff;color:#293b38;overflow-wrap:anywhere}.relay-card h3{margin:0}.relay-card>.row{margin:0 0 10px;justify-content:space-between}.relay-badge{font-size:13px;padding:4px 8px;border-radius:6px;color:#8a5511;background:#fff0d3}.relay-badge.adopted{color:#37665b;background:#e4efe3}.relay-key{font-weight:600;background:#f5f4ef;padding:10px;border-radius:8px;margin:6px 0 10px}.relay-line{display:grid;grid-template-columns:minmax(76px,auto) 1fr;gap:12px;border-bottom:1px solid #e0e5df;padding:10px 0;align-items:start}.relay-date{font-size:13px;font-weight:600;color:#37665b}.relay-note{margin:10px 0}.relay-details{margin:8px 0;color:#65736c;font-size:14px}.relay-details summary{cursor:pointer}.relay-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.relay-actions button{min-height:44px}.relay-rejected{background:#f5f4ef}.relay-actions button:disabled{opacity:.45;cursor:default}@media(max-width:360px){.relay-line{grid-template-columns:1fr;gap:4px}.relay-actions{grid-template-columns:1fr}}.prefix-holders{padding:10px 12px;border:1px solid #dce5df;border-radius:10px;margin:12px 0;background:#f5f7f4}.prefix-holders>div{padding:3px 0}.relay-preview{border-top:1px solid #dce5df;padding-top:10px;margin-top:14px}.preview-heading{justify-content:space-between}.preview-date{margin:8px 0}.preview-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.preview-metrics>div{background:#f0f4f1;border-radius:8px;padding:8px 5px;text-align:center}.preview-metrics small{display:block;font-size:12px}.preview-metrics b{display:block;font-size:16px;margin-top:3px}.preview-returns{margin:10px 0}.preview-returns>div{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e5e9e5}.preview-returns b{font-size:14px;color:#37665b}.relay-preview h4{font-size:15px;margin:12px 0 4px}.preview-day{margin-top:10px;padding-top:7px;border-top:1px solid #e0e5df}.preview-day p{margin:6px 0}.all-preview summary{font-weight:600;color:#37665b}.preview-move{padding:5px 0}.preview-move b{font-size:15px}</style><header><h1>值班鑰匙交換計算機</h1><nav id="nav"></nav></header><main id="main"></main><dialog id="shiftDialog"></dialog><dialog id="personDialog" style="width:min(90vw,420px);border:0;border-radius:16px;padding:20px"></dialog><script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};let S={people:[],rules:[{c:'O',n:'早班',o:true,x:false,w:true},{c:'X',n:'晚班',o:false,x:true,w:true},{c:'休',n:'休假',o:false,x:false,w:false}],fixed:1,shared:3,months:{},held:[],keys:[],log:[],month:today().slice(0,7),start:today(),plan:null};try{let v=localStorage.getItem('keyshift-v1');if(v)S=JSON.parse(v)}catch(e){}function ensureMonth(){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(S.month||''))S.month=today().slice(0,7);if(!/^\d{4}-\d{2}-\d{2}$/.test(S.start||''))S.start=S.month+'-01'}function normalizeState(){let d={people:[],rules:[{c:'O',n:'早班',o:true,x:false,w:true},{c:'X',n:'晚班',o:false,x:true,w:true},{c:'休',n:'休假',o:false,x:false,w:false}],fixed:0,shared:0,months:{},held:[],keys:[],log:[],month:today().slice(0,7),start:today(),plan:null};if(!S||typeof S!=='object'||Array.isArray(S))S=d;for(let k of ['people','rules','held','keys','log'])if(!Array.isArray(S[k]))S[k]=d[k];if(!S.months||typeof S.months!=='object'||Array.isArray(S.months))S.months={};if(!S.rules.length)S.rules=d.rules;S.people=S.people.filter(p=>p&&typeof p==='object'&&p.id&&p.n);S.rules=S.rules.filter(r=>r&&r.c);S.keys=S.keys.filter(k=>k&&k.owner&&k.holder);S.log=S.log.filter(z=>z&&typeof z==='object'&&!Array.isArray(z));S.held=S.held.filter(id=>S.people.some(p=>p.id===id));if(!S.held.length&&S.keys.length)S.held=S.keys.map(k=>k.holder);if(S.plan&&S.plan.flowVersion!==3)S.plan=null;if(S.approvedFlow?.version===2)S.approvedFlow.version=3;if(S.approvedFlow&&S.approvedFlow.version!==3)delete S.approvedFlow}
 normalizeState();ensureMonth();let page=0;function save(){try{localStorage.setItem('keyshift-v1',JSON.stringify(S))}catch(e){alert('儲存失敗，請匯出備份')}}function toast(m){let e=document.createElement('div');e.className='toast';e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2600)}
 function change(){alternatives=null;S.plan=null;save();render()}function pName(id){return S.people.find(p=>p.id===id)?.n||id}function active(){return S.people.filter(p=>!p.off)}function dates(){ensureMonth();let [y,m]=S.month.split('-').map(Number);return Array.from({length:new Date(y,m,0).getDate()+2},(_,i)=>{let d=new Date(y,m-1,i+1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})}function cell(d,id){return S.months[d]?.[id]||{c:''}}function rawRule(d,id){let a=cell(d,id);return a.override||S.rules.find(r=>r.c===a.c)}
 function isHelper(p){return !!p&&!p.off&&p.t==='n'&&p.helper===true}
@@ -16,7 +16,7 @@ function deletePerson(i){let p=S.people[i];if(!confirm('刪除 '+p.n+'？歷史�
 function correctionView(){let k=S.keys||[],r=active().filter(canHold);let conflicts=holderConflicts(k);return `${k.length?`<details open><summary>目前實際持有人（不一致時在此更正）</summary><p><small>輪替鑰匙一人只能拿一把；固定人員自己的鑰匙不列在這裡。</small></p>${conflicts.length?`<p class="bad">目前有衝突：${esc(conflicts.join('；'))}</p>`:''}${k.map((x,i)=>`<p>${esc(pName(x.owner))}的鑰匙 <select id="actual${i}">${r.some(p=>p.id===x.holder)?'':`<option value="${esc(x.holder)}" selected>${esc(pName(x.holder))}（不具輪替／代管資格，請改選）</option>`}${r.map(p=>`<option value="${esc(p.id)}" ${p.id===x.holder?'selected':''}>${esc(helperName(p.id))}</option>`).join('')}</select></p>`).join('')}<button onclick="correctHolders()">儲存實際持有人</button></details>`:''}`}
 function correctHolders(){let k=S.keys.map((x,i)=>({...x,holder:$('actual'+i).value}));let conflicts=holderConflicts(k);if(conflicts.length)return alert('不能儲存：'+conflicts.join('；')+'。請改成一人一把後再儲存。');S.keys=k;S.held=k.map(x=>x.holder);change();toast('目前持有人已更新')}
 // Segmented planning: actual keys and logs are read-only throughout this workflow.
-const FLOW_VERSION=2;
+const FLOW_VERSION=3;
 const flowKey=h=>JSON.stringify(h);
 const emptyPath=()=>({cost:0,cover:0,idle:0,away:0,preCount:0,helperDays:0,helperTransfers:0,rows:[]});
 function flowSignature(){return JSON.stringify([S.month,S.start,S.people,S.rules,S.months,S.keys,S.held,S.log])}
@@ -97,9 +97,58 @@ function addPriorLoan(ctx,path,helper,i){
  let away=end.filter((id,j)=>id!==ctx.owners[j]).length-last.end.filter((id,j)=>id!==ctx.owners[j]).length;
  return {...path,cost:path.cost+1,cover:path.cover+closes.length-last.closes.length,away:path.away+away,helperDays:path.helperDays+1,helperTransfers:path.helperTransfers+1,rows:[...path.rows.slice(0,-1),{...last,closes,end,steps:[...last.steps,[donor,helper,i,ctx.owners[i]]]}]}
 }
-function relayCandidates(ctx,dp,issue,shown,locked){
+// Pure simulation from a frontier: stop at the next unmet requirement. No new
+// helper loans are invented during the preview, and no real state is changed.
+function scanFlowDates(ctx,dp,remaining){
+ let issue=null;
+ for(let d of remaining){
+  issue=scheduleIssue(ctx,d);if(issue)break;
+  let step=advanceDay(ctx,d,dp);
+  if(!step.next.size){issue={type:'handoff',date:d,reason:step.foundOpening?'班表有可關門人員，但鑰匙無法在當天交接給合適的關門人員。':'班表有可開門人員，但開門前沒有符合資格的持鑰者。'};break}
+  dp=step.next
+ }
+ return {dp,issue}
+}
+// Recompute path metrics for the exact rows to be locked through the adopted day.
+// This keeps the already displayed path identical; future rows remain a preview.
+function prefixThrough(ctx,path,date){
+ let out=emptyPath(),h=S.keys.map(k=>k.holder);
+ for(let z of path.rows){
+  if(z.d>date)break;
+  out.cost+=z.steps.length;out.cover+=z.opens.length+z.closes.length;
+  out.idle+=h.filter(id=>!rule(z.d,id)?.w).length;out.away+=z.end.filter((id,i)=>id!==ctx.owners[i]).length;
+  out.helperDays+=z.end.filter(id=>ctx.helperIds.has(id)).length;out.helperTransfers+=z.steps.filter(t=>ctx.helperIds.has(t[0])||ctx.helperIds.has(t[1])).length;
+  out.preCount+=z.preOpening||0;out.rows.push(z);h=z.end
+ }
+ return {...out,mode:path.mode,label:path.label}
+}
+// List only the transfers beginning at the candidate's loan (or existing-helper
+// relay). Exclude earlier same-day swaps, which are already in the displayed prefix.
+function relayPreviewDetails(c){
+ let path=c.preview?.path;if(!path)return null;
+ let all=planSteps(path.rows),startDay=c.loanDate||c.date;
+ let start=all.findIndex(t=>t.d===startDay&&t.owner===c.owner&&t.a===(c.donor||c.helper)&&t.b===(c.loanDate?c.helper:c.receiver));
+ // Previous-day loan is appended to the existing day; its exact directed move is unique.
+ if(start<0)return null;
+ let steps=all.slice(start),timeline=[];
+ for(let t of steps){
+  if(t.owner===c.owner)timeline.push({d:t.d,a:t.a,b:t.b,preOpening:t.preOpening});
+  else if(t.owner2===c.owner)timeline.push({d:t.d,a:t.b,b:t.a,preOpening:t.preOpening})
+ }
+ let last=path.rows.at(-1),monthLast=shiftDate(nextMonth(S.month)+'-01',-1);
+ let endOfMonth=path.rows.find(z=>z.d===monthLast),ki=S.keys.findIndex(k=>k.owner===c.owner);
+ let donorReturn=c.donor?timeline.find(t=>t.b===c.donor):null,ownerReturn=timeline.find(t=>t.b===c.owner);
+ return {steps,timeline,lastDate:last?.d||c.date,keyCount:timeline.length,allCount:steps.length,total:path.cost,
+  donorReturn:donorReturn?.d||null,ownerReturn:ownerReturn?.d||null,lastHolder:last?.end[ki]||null,monthEndHolder:endOfMonth?.end[ki]||null,monthLast}
+}
+function relayCandidates(ctx,dp,issue,shown,locked,allowPrefixAdjust=false){
  let d=issue.date,prev=shiftDate(d,-1),modeIndex=Math.max(0,modes.findIndex(x=>x[0]===selectedMode)),by=new Map();
- let lockedDate=locked?.rows.at(-1)?.d||'';
+ let lockedDate=locked?.rows.at(-1)?.d||'',remaining=dates().filter(x=>x>=S.start&&x>d);
+ // Default: the sole source of possible donor keys is the selected, already
+ // displayed day's actual planned end configuration. Do not explore other paths.
+ let states=allowPrefixAdjust
+  ?[...dp.values()].map(({h,paths})=>({h,base:paths[modeIndex]}))
+  :[{h:shown.rows.at(-1)?.end||S.keys.map(k=>k.holder),base:shown}];
  function tryRelay(base,holders,helper,i,loanDate,donor){
   if(!rule(d,helper)?.w)return;
   let needsOpening=!flowEligible(ctx,d,holders,'o').length;
@@ -108,21 +157,27 @@ function relayCandidates(ctx,dp,issue,shown,locked){
    if(needsOpening&&!helperEarly(d,helper))continue;
    let result=advanceDay(ctx,d,startFrontier(holders,base),{helper,receiver:p.id,i});
    if(!result.next.size)continue;
-   let planned=bestPaths(result.next)[modeIndex];
-   // No unapproved helper is allowed to gain a new key; the nominated relay
-   // must end with its key safely in the duty rotation, not left with the helper.
-   if(planned.rows.at(-1).end.includes(helper))continue;
+   // Evaluate all valid end configurations of the relay day through the rest
+   // of the month before choosing a winner; don't optimize just the 24th.
+   for(let [key,state] of result.next)if(state.h.includes(helper))result.next.delete(key);
+   if(!result.next.size)continue;
+   let projection=scanFlowDates(ctx,result.next,remaining);
+   let projected=bestPaths(projection.dp)[modeIndex],planned=prefixThrough(ctx,projected,d);
+   if(planned.rows.at(-1)?.d!==d||planned.rows.at(-1).end.includes(helper))continue;
    let preOpening=!!planned.rows.at(-1).preOpening,owner=ctx.owners[i];
    let sig=JSON.stringify([loanDate,donor,helper,owner,p.id,preOpening]);
-   let card={id:sig,date:d,loanDate,donor,helper,receiver:p.id,owner,preOpening,plan:planned,changed:changedRows(shown,planned,d),rejected:false};
+   let card={id:sig,date:d,loanDate,donor,helper,receiver:p.id,owner,preOpening,plan:planned,
+    changed:changedRows(shown,planned,d),rejected:false,
+    preview:{path:projected,issue:projection.issue}};
+   // Keep exactly one per specific physical key and human chain. For opt-in
+   // adjustments, prioritize reach then less disruption, then the selected mode.
    let prior=by.get(sig);
-   // Preserve the displayed prefix where possible, then honor the chosen mode.
-   if(!prior||card.changed.length<prior.changed.length||(card.changed.length===prior.changed.length&&cmp(card.plan,prior.plan,selectedMode)<0))by.set(sig,card)
+   if(!prior||compareRelay(card,prior,selectedMode)<0)by.set(sig,card)
   }
  }
- for(let {h,paths} of dp.values()){
-  let base=paths[modeIndex];if(!base)continue;
-  // A helper actually holding a key when planning starts doesn't need a fictitious loan.
+ for(let {h,base} of states){
+  if(!base)continue;
+  // A helper already holding the physical key at start does not need a fake loan.
   for(let i=0;i<h.length;i++)if(ctx.helperIds.has(h[i])&&S.keys[i]?.holder===h[i])tryRelay(base,h,h[i],i,null,null);
   let last=base.rows.at(-1);
   if(!last||last.d!==prev||last.d<=lockedDate)continue;
@@ -132,22 +187,37 @@ function relayCandidates(ctx,dp,issue,shown,locked){
    }
   }
  }
- return [...by.values()].sort((a,b)=>a.changed.length-b.changed.length||cmp(a.plan,b.plan,selectedMode)||pName(a.helper).localeCompare(pName(b.helper),'zh-Hant'))
+ return [...by.values()].sort((a,b)=>compareRelay(a,b,selectedMode)||pName(a.helper).localeCompare(pName(b.helper),'zh-Hant'))
 }
-function runFlow(locked=null,accepted=[]){
+function compareRelay(a,b,mode){
+ let x=a.preview,y=b.preview,dx=x.path.rows.at(-1)?.d||'',dy=y.path.rows.at(-1)?.d||'';
+ if(dx!==dy)return dy.localeCompare(dx);
+ if(!!x.issue!==!!y.issue)return x.issue?1:-1;
+ return a.changed.length-b.changed.length||cmp(x.path,y.path,mode)||a.id.localeCompare(b.id)
+}
+// No adjustments to the earlier path unless the user explicitly asks to explore them.
+function exploreEarlierRelay(){
+ let p=S.plan;if(!p||p.issue?.type!=='handoff'||p.candidates?.length||p.inputToken!==flowSignature())return;
+ if(!confirm('目前固定前段的鑰匙配置找不到代管方案。要另外試算可能調整前段尚未實際交接的安排嗎？此時只提供候選預覽，採用前不會修改正式計畫或實際持有人。'))return;
+ runFlow(p.locked,p.accepted||[],{allowPrefixAdjust:true})
+}
+function runFlow(locked=null,accepted=[],options={}){
  let ctx=flowContext(),ds=dates().filter(d=>d>=S.start),lockedDate=locked?.rows.at(-1)?.d||'',init=locked?.rows.at(-1)?.end||S.keys.map(k=>k.holder),remaining=ds.filter(d=>d>lockedDate);
  let n=ctx.r.length+new Set(init.filter(id=>ctx.helperIds.has(id))).size,count=1;
  for(let i=0;i<S.shared;i++)count*=n-i;
  if(count>1000)return alert('鑰匙排列超過手機計算上限（1000 種），請縮小輪替人員範圍。');
- let dp=startFrontier(init,locked||emptyPath()),issue=null;
- for(let d of remaining){
-  issue=scheduleIssue(ctx,d);if(issue)break;
-  let step=advanceDay(ctx,d,dp);
-  if(!step.next.size){issue={type:'handoff',date:d,reason:step.foundOpening?'班表有可關門人員，但鑰匙無法在當天交接給合適的關門人員。':'班表有可開門人員，但開門前沒有符合資格的持鑰者。'};break}
-  dp=step.next
+ let scanned=scanFlowDates(ctx,startFrontier(init,locked||emptyPath()),remaining),dp=scanned.dp,issue=scanned.issue;
+ let plans=bestPaths(dp),modeIndex=Math.max(0,modes.findIndex(x=>x[0]===selectedMode));
+ // If an adopted preview ties the re-optimized path, retain the exact preview
+ // the user chose. The actual input token was checked before adoption.
+ let preferred=options.preferred,normal=plans[modeIndex];
+ if(preferred&&preferred.mode===normal.mode&&preferred.rows.at(-1)?.d===normal.rows.at(-1)?.d&&cmp(preferred,normal,selectedMode)===0){
+  plans[modeIndex]=preferred
  }
- let plans=bestPaths(dp),modeIndex=Math.max(0,modes.findIndex(x=>x[0]===selectedMode)),shown=plans[modeIndex],candidates=issue?.type==='handoff'?relayCandidates(ctx,dp,issue,shown,locked):[];
- let fields={flowVersion:FLOW_VERSION,partial:!!issue,issue,partialError:issue?issue.date+' '+issue.reason:'',locked,accepted,helperMode:shown.helperTransfers>0||init.some(id=>ctx.helperIds.has(id)),inputToken:flowSignature()};
+ let shown=plans[modeIndex],allowPrefixAdjust=!!options.allowPrefixAdjust,
+  candidates=issue?.type==='handoff'?relayCandidates(ctx,dp,issue,shown,locked,allowPrefixAdjust):[];
+ let fields={flowVersion:FLOW_VERSION,partial:!!issue,issue,partialError:issue?issue.date+' '+issue.reason:'',locked,accepted,
+  helperMode:shown.helperTransfers>0||init.some(id=>ctx.helperIds.has(id)),inputToken:flowSignature(),prefixAdjusted:allowPrefixAdjust};
  alternatives=plans.map(p=>({...p,...fields,candidates:[],helperMode:p.helperTransfers>0||init.some(id=>ctx.helperIds.has(id))}));
  S.plan=alternatives[modeIndex];S.plan.candidates=candidates;
  save();page=2;render()
@@ -171,14 +241,14 @@ function choosePlan(i){
 function adoptRelay(i){
  let p=S.plan,c=p?.candidates?.[i];if(!c||c.rejected)return;
  if(p.inputToken!==flowSignature())return alert('班表或目前持有人已變更，請重新計算後再採用。');
- if(!confirm('確認 '+pName(c.helper)+' 已同意代管，且交接雙方可在指定日期／時點當面完成？採用只更新預計方案，不會記錄實際交接或修改目前持有人。'))return;
+ if(!confirm('確認 '+pName(c.helper)+' 已同意代管，且交接雙方可在指定日期／時點當面完成？採用只將這個候選的後續試算作為預計方案，不會記錄實際交接或修改目前持有人。'))return;
  let summary={date:c.date,loanDate:c.loanDate,donor:c.donor,helper:c.helper,receiver:c.receiver,owner:c.owner,preOpening:c.preOpening,changedDates:c.changed.map(x=>x.d)};
  let locked={...c.plan};
  // The selected candidate fixes the virtual end-of-day state through the critical date.
  // Only subsequent dates are optimized, using that state and never S.keys mutations.
  let accepted=[...(p.accepted||[]),summary];
  S.approvedFlow={version:FLOW_VERSION,locked,accepted,token:approvalSignature(locked)};
- runFlow(locked,accepted);
+ runFlow(locked,accepted,{preferred:c.preview?.path});
  toast('已採用代管計畫，實際持有人未變更')
 }
 function declineRelay(i){let c=S.plan?.candidates?.[i];if(!c)return;c.rejected=!c.rejected;save();render()}
@@ -208,14 +278,51 @@ function relaySummary(c){return `<div class="relay-key">🔑 ${esc(pName(c.owner
  <div class="relay-line"><span class="relay-date">${c.loanDate?esc(c.loanDate):'目前實際持有'}</span><div>${c.loanDate?`<b>${esc(pName(c.donor))} → ${esc(pName(c.helper))}</b><br><small>前一日交給正職代管（須在雙方下班前完成）</small>`:`<b>${esc(pName(c.helper))} 已持有這把鑰匙</b><br><small>依目前實際持有人，不重複安排交出</small>`}</div></div>
  <div class="relay-line"><span class="relay-date">${esc(c.date)}</span><div><b>${esc(pName(c.helper))} → ${esc(pName(c.receiver))}</b><br><small class="${c.preOpening?'bad':'todo'}">${c.preOpening?'開門前必須當面交接':'關門前必須當面交接'}</small></div></div>
  <p class="relay-note"><small>雙方皆有上班；${c.preOpening?'代管正職當日為早班；':''}請確認實際到店與交接時間。正職只代管，不負責開關門。</small></p>`}
+function previewReturnLabel(date,meta){
+ if(date)return esc(date);
+ return meta.lastDate>=meta.monthLast?'本月底前未歸還':'截至 '+esc(meta.lastDate)+' 尚未歸還';
+}
+function previewStepText(t){return esc(pName(t.a)+(t.owner2?' ⇄ ':' → ')+pName(t.b)+'（'+pName(t.owner)+'的鑰匙'+(t.owner2?'、'+pName(t.owner2)+'的鑰匙':'')+'）')}
+function relayPreviewView(c){
+ let meta=relayPreviewDetails(c);if(!meta)return '<p class="bad">尚無後續試算，請重新計算。</p>';
+ let e=c.preview.issue,path=c.preview.path,remainingKeyMoves=meta.timeline.slice(c.loanDate?2:1),datesWithMoves=[...new Set(meta.steps.map(t=>t.d))];
+ let full=meta.lastDate>=meta.monthLast,issueText=e?esc(e.date)+' '+esc(e.reason):'已試算到計算範圍末日';
+ let label=e?(full?'月底可試算完成，次月另有問題':'尚未算完整個月'):'完整試算';
+ return `<div class="relay-preview">
+ <div class="row preview-heading"><b>後續試算</b><span class="relay-badge ${full?'adopted':''}">${esc(label)}</span></div>
+ <p class="preview-date"><b>可安排至 ${esc(meta.lastDate)}</b><br><small class="${e?'bad':''}">${issueText}</small></p>
+ ${e&&!full?'<p class="bad"><small>後方尚未安排的日期不計入次數，不可僅因次數少就判斷較好。</small></p>':''}
+ <div class="preview-metrics">
+  <div><small>這把鑰匙交接</small><b>${meta.keyCount} 次</b></div>
+  <div><small>代管起全部交換</small><b>${meta.allCount} 次</b></div>
+  <div><small>含前段計畫總交換</small><b>${meta.total} 次</b></div>
+ </div>
+ <div class="preview-returns"><div><small>${esc(pName(c.owner))}（原持有人）首次取回</small><b>${previewReturnLabel(meta.ownerReturn,meta)}</b></div>
+ ${c.donor&&c.donor!==c.owner?`<div><small>${esc(pName(c.donor))}（交出者）首次拿回</small><b>${previewReturnLabel(meta.donorReturn,meta)}</b></div>`:''}
+ <div><small>${full?'月底預計持有人':'試算截止預計持有人'}</small><b>${esc(helperName(meta.monthEndHolder||meta.lastHolder))}</b></div></div>
+ <h4>此把鑰匙之後的交接</h4>
+ ${remainingKeyMoves.length?remainingKeyMoves.map(t=>`<div class="relay-line preview-move"><span class="relay-date">${esc(t.d)}</span><div><b>${esc(helperName(t.a))} → ${esc(helperName(t.b))}</b>${t.preOpening?'<br><small class="bad">開門前必須交接</small>':''}</div></div>`).join(''):`<p><small>轉交後至 ${esc(meta.lastDate)} 無其他交換${e?'（之後尚未試算）':''}。</small></p>`}
+ <details class="relay-details all-preview"><summary>查看所有鑰匙後續交換（${meta.allCount} 次）</summary>
+ ${datesWithMoves.map(d=>{let row=path.rows.find(z=>z.d===d);return `<div class="preview-day"><b>${esc(d)}</b>${meta.steps.filter(t=>t.d===d).map(t=>`<div><small>${t.preOpening?'【開門前】':''}${previewStepText(t)}</small></div>`).join('')}<p><small>日終持有：${row?.end.map((id,i)=>esc(pName(S.keys[i].owner)+'的鑰匙 → '+helperName(id))).join('；')||''}</small></p></div>`}).join('')}
+ <p><small>截至 ${esc(meta.lastDate)} 的全部鑰匙：${path.rows.at(-1)?.end.map((id,i)=>esc(pName(S.keys[i].owner)+'的鑰匙 → '+helperName(id))).join('；')||''}</small></p>
+ </details><p><small>首次取回不保證持有到月底；請核對之後的交接明細。以上僅供比較，不是實際交接紀錄。</small></p></div>`
+}
 function issueView(p){
  let e=p.issue;if(!e)return '';
- let candidates=p.candidates||[],available=candidates.filter(c=>!c.rejected).length;
+ let candidates=p.candidates||[],available=candidates.filter(c=>!c.rejected).length,last=p.rows.at(-1);
  return `<section id="flowIssue" class="flow-stop"><h2 class="bad">${esc(e.date)}　${e.type==='schedule'?'班表需修正':'鑰匙交接卡住'}</h2><p>${esc(e.reason)}</p>
- <p><small>${p.rows.length?'已保留至 '+esc(p.rows.at(-1).d)+' 的可行安排。':'起算日即有問題，尚無可行前段。'} 此日期之後暫不計算。</small></p>
- ${e.type==='schedule'?'<button class="primary" onclick="page=1;render()">查看班表並自行修改</button>':`<h3>正職代管候選方案（${candidates.length}）</h3><p><small>採用前不會變更計畫或實際持有人；請先截圖確認同事意願。採用後才繼續後續日期。</small></p>${!candidates.length?`<p class="bad">沒有符合條件的代管方案。請確認授權正職班表、前一日是否能交出鑰匙，以及當日轉交條件。${e.date===S.start?' 起算日之前的交接無法自動補排。':''}</p><button onclick="page=1;render()">查看班表</button>`:`${!available?'<p class="bad">所有方案已暫不採用，計算停在此日。可重新考慮候選方案或修改班表。</p>':''}${candidates.map((c,i)=>`<article class="relay-card ${c.rejected?'relay-rejected':''}"><div class="row"><h3>代管候選 ${i+1}</h3><span class="relay-badge">${c.rejected?'暫不採用':'待確認'}</span></div>${relaySummary(c)}
- ${c.changed.length?`<details class="relay-details"><summary>採用時會調整 ${c.changed.length} 個前段日期（${c.changed.map(z=>esc(z.d.slice(5))).join('、')}）</summary>${c.changed.map(z=>`<p><b>${esc(z.d)}</b><br><small>原安排：${z.before.map(t=>esc(stepShort(t))).join('；')||'無交換'}<br>改為：${z.after.map(t=>esc(stepShort(t))).join('；')||'無交換'}</small></p>`).join('')}</details>`:'<p><small>不需調整先前顯示的交換安排。</small></p>'}
- ${c.plan.rows.at(-1)?.steps.length>1?`<details class="relay-details"><summary>當日其他預計交換</summary><p><small>${c.plan.rows.at(-1).steps.slice(1).map(t=>esc(stepShort(t))).join('；')}</small></p></details>`:''}
+ <p><small>${last?'已保留至 '+esc(last.d)+' 的可行安排。':'起算日即有問題，尚無可行前段。'} 後續正式計畫暫停。</small></p>
+ ${e.type==='schedule'?'<button class="primary" onclick="page=1;render()">查看班表並自行修改</button>':`
+ ${last?`<div class="prefix-holders"><b>${esc(last.d)} 已排定的日終輪替鑰匙</b>${last.end.map((id,i)=>`<div><small>${esc(pName(S.keys[i].owner))}的鑰匙：${esc(helperName(id))}</small></div>`).join('')}</div>`:''}
+ <h3>正職代管候選方案（${candidates.length}）</h3>
+ <p><small>${p.prefixAdjusted?'已依你的選擇另行試算可能調整前段的方案；採用前請核對變更。':'只使用上方已排定的鑰匙配置，不重新排列前段；只有追加代管交接。'} 後續先試算供比較，採用才繼續正式安排。實際持有人與紀錄不會改變。</small></p>
+ ${candidates.length>1?'<p><small>依可試算到較後日期優先，再依所選計算模式排序；不同截止日期不能直接用交換次數比較。</small></p>':''}
+ ${!candidates.length?`<p class="bad">沒有符合條件的代管方案。請確認授權正職班表、前一日是否能交出鑰匙，以及當日轉交條件。${e.date===S.start?' 起算日之前的交接無法自動補排。':''}</p>
+ ${last&&!p.prefixAdjusted&&active().some(isHelper)?'<p><button onclick="exploreEarlierRelay()">另行試算調整前段的方案</button></p>':''}<button onclick="page=1;render()">查看班表</button>`:`
+ ${!available?'<p class="bad">所有方案已暫不採用，正式計畫停在此日。可重新考慮候選方案或修改班表。</p>':''}
+ ${candidates.map((c,i)=>`<article class="relay-card ${c.rejected?'relay-rejected':''}"><div class="row"><h3>代管候選 ${i+1}</h3><span class="relay-badge">${c.rejected?'暫不採用':'待確認'}</span></div>${relaySummary(c)}
+ ${p.prefixAdjusted&&c.changed.length?`<details class="relay-details"><summary>採用時會調整 ${c.changed.length} 個前段日期（${c.changed.map(z=>esc(z.d.slice(5))).join('、')}）</summary>${c.changed.map(z=>`<p><b>${esc(z.d)}</b><br><small>原安排：${z.before.map(t=>esc(stepShort(t))).join('；')||'無交換'}<br>改為：${z.after.map(t=>esc(stepShort(t))).join('；')||'無交換'}</small></p>`).join('')}</details>`:c.loanDate?'<p><small>保留已排定前段交換，只增加上述代管交接。</small></p>':'<p><small>不需調整先前顯示的交換安排。</small></p>'}
+ ${relayPreviewView(c)}
  <div class="relay-actions"><button class="primary" ${c.rejected?'disabled':''} onclick="adoptRelay(${i})">採用此方案</button><button onclick="declineRelay(${i})">${c.rejected?'重新考慮':'暫不採用'}</button></div></article>`).join('')}`}`}</section>`
 }
 function adoptedView(p){return p.accepted?.length?`<section><h2>已採用的代管計畫</h2><p><small>以下是已同意的預計安排，不代表已實際交接；目前持有人及交接紀錄尚未因此變更。</small></p>${p.accepted.map(c=>`<article class="relay-card"><div class="row"><b>${esc(c.date)} 代管方案</b><span class="relay-badge adopted">已採用・待實際交接</span></div>${relaySummary(c)}</article>`).join('')}</section>`:''}
@@ -233,8 +340,8 @@ function planView(){
  let warnings=openingWarnings(p);
  return `<section><h2>${p.partial?'前段可行交換安排':'完整交換安排'}</h2>
  <p><b>${esc(p.label||'')}・共 ${p.cost} 次交換</b></p>
- <p><small>${p.rows.length?esc(p.rows[0].d)+' ～ '+esc(p.rows.at(-1).d):'尚無可行日期'}${p.partial?'｜後續尚未計算':'｜已完成計算範圍'}</small></p>
- ${p.partial?`<p class="bad"><b>${esc(p.issue?.date||'')} 暫停：${p.issue?.type==='schedule'?'班表缺漏':'鑰匙交接問題'}</b></p><button onclick="document.getElementById('flowIssue').scrollIntoView({behavior:'smooth',block:'start'})">查看暫停原因及候選方案 ↓</button><p><small>前段是目前可行的計畫；採用代管時可能需調整尚未實際交接的前段安排，候選卡片會列出差異。</small></p>`:''}
+ <p><small>${p.rows.length?esc(p.rows[0].d)+' ～ '+esc(p.rows.at(-1).d):'尚無可行日期'}${p.partial?'｜後續正式計畫尚未採用':'｜已完成計算範圍'}</small></p>
+ ${p.partial?`<p class="bad"><b>${esc(p.issue?.date||'')} 暫停：${p.issue?.type==='schedule'?'班表缺漏':'鑰匙交接問題'}</b></p><button onclick="document.getElementById('flowIssue').scrollIntoView({behavior:'smooth',block:'start'})">查看暫停原因及候選方案 ↓</button><p><small>前段已排定的鑰匙配置保持不變；候選卡片提供後續試算。只有你主動選擇另行試算前段調整時，才可能變更早先安排。</small></p>`:''}
  ${p.preCount?'<p class="bad"><b>採用的代管方案含開門前轉交，請務必確認到店與交接時點。</b></p>':''}
  ${p.helperTransfers?'<p><small>代管相關交接 '+p.helperTransfers+' 次｜代管持鑰人日 '+p.helperDays+'</small></p>':''}
  ${warnings.length?`<details open><summary class="bad">開門前／隔日開門提醒（${warnings.length}）</summary><div class="bad">${warnings.map(x=>`<p>⚠ ${esc(x)}</p>`).join('')}</div></details>`:''}
